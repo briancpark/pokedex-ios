@@ -1,0 +1,67 @@
+name: Pokedex
+options:
+  bundleIdPrefix: com.briancpark
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  developmentLanguage: en
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "1"  # iPhone only
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE: false
+
+targets:
+  Pokedex:
+    type: application
+    platform: iOS
+    sources:
+      - path: Pokedex
+        excludes:
+          - "pokedex.fmadapter"
+          - "pokemon_facts.json"
+          - "*.mlpackage"
+      - path: Pokedex/pokedex.fmadapter
+        type: folder
+        buildPhase: resources
+      - path: Pokedex/pokemon_facts.json
+        buildPhase: resources
+      - path: Pokedex/pokedex_gen1.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen2.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen3.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen4.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen5.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen6.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen7.mlpackage
+        buildPhase: sources
+      - path: Pokedex/pokedex_gen8.mlpackage
+        buildPhase: sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.briancpark.pokedex
+        INFOPLIST_FILE: Pokedex/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+        DEVELOPMENT_TEAM: QP74AMM38Y
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
+    info:
+      path: Pokedex/Info.plist
+      properties:
+        CFBundleName: Pokédex
+        CFBundleDisplayName: Pokédex
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSCameraUsageDescription: "Pokédex needs camera access to identify Pokémon in the wild."
+        NSSpeechRecognitionUsageDescription: "Used for voice commands."

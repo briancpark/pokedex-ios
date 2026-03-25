@@ -1,0 +1,26 @@
+# Xcode
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+build/
+
+# CoreML models (large, download from HuggingFace: briancpark/pokedex)
+*.mlpackage/
+
+# Apple FM adapter (large, download from HuggingFace: briancpark/pokedex)
+*.fmadapter/
+
+# Pokemon facts (generated from PokéAPI)
+pokemon_facts.json
+
+# macOS
+.DS_Store
+
+# SwiftPM
+.build/
+Package.resolved
